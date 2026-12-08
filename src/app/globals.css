@@ -1,0 +1,380 @@
+@import "tailwindcss";
+
+/*
+ * Colour roles. Light and dark are both chosen (not auto-inverted); the eight project hues are
+ * the same hues stepped for each surface, and were checked for colour-blind separation in this order.
+ */
+:root {
+  color-scheme: light;
+  --plane: #f6f6f4;
+  --surface: #ffffff;
+  --surface-2: #fafaf9;
+  --ink: #191919;
+  --ink-2: #666666;
+  --ink-3: #8a8a8a;
+  --line: #e7e7e7;
+  --line-2: #c2c2c2;
+  --accent: #257de0;
+  --accent-ink: #1757ac;
+  --on-accent: #ffffff;
+
+  --good: #0aac23;
+  --good-ink: #006c10;
+  --warning: #fbb315;
+  --critical: #dc3c3d;
+  --critical-ink: #b42324;
+
+  --c-blue: #257de0;
+  --c-orange: #f47230;
+  --c-aqua: #00b894;
+  --c-yellow: #f2a600;
+  --c-magenta: #ee7fac;
+  --c-green: #008a17;
+  --c-violet: #6a4ce2;
+  --c-red: #ec4647;
+  --c-gray: #a3a3a3;
+
+  --shadow-pop: 0 0 0 1px rgba(11, 11, 11, 0.08), 0 8px 28px rgba(11, 11, 11, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --plane: #0b0b0b;
+    --surface: #191919;
+    --surface-2: #1f1f1f;
+    --ink: #efefef;
+    --ink-2: #9c9c9c;
+    --ink-3: #7a7a7a;
+    --line: #303030;
+    --line-2: #474747;
+    --accent: #338ced;
+    --accent-ink: #84b9f3;
+    --on-accent: #ffffff;
+
+    --good: #0aac23;
+    --good-ink: #53c556;
+    --warning: #fbb315;
+    --critical: #dc3c3d;
+    --critical-ink: #f08a8a;
+
+    --c-blue: #338ced;
+    --c-orange: #e76624;
+    --c-aqua: #00a888;
+    --c-yellow: #d28e05;
+    --c-magenta: #e24d8b;
+    --c-green: #0aac23;
+    --c-violet: #9887ef;
+    --c-red: #eb6263;
+    --c-gray: #6f6f6f;
+
+    --shadow-pop: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 8px 28px rgba(0, 0, 0, 0.5);
+  }
+}
+
+@theme inline {
+  --color-plane: var(--plane);
+  --color-surface: var(--surface);
+  --color-raised: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-good: var(--good);
+  --color-good-ink: var(--good-ink);
+  --color-warning: var(--warning);
+  --color-critical: var(--critical);
+  --color-critical-ink: var(--critical-ink);
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shadow-pop: var(--shadow-pop);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--plane);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button,
+[role="button"],
+a,
+select,
+summary {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ dialogs */
+
+dialog.modal {
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-pop);
+  width: min(calc(100vw - 32px), var(--modal-width, 480px));
+  max-height: calc(100vh - 48px);
+  overflow: visible;
+}
+
+dialog.modal::backdrop {
+  background: rgba(11, 11, 11, 0.38);
+}
+
+/* ------------------------------------------------------------------ form controls */
+
+.control {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+textarea.control {
+  height: auto;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.control::placeholder {
+  color: var(--ink-3);
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  border-color: var(--accent);
+}
+
+/* ------------------------------------------------------------------ schedule grid */
+
+.sg {
+  --sg-label: 272px;
+  --sg-col: 58px;
+  position: relative;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  overscroll-behavior: contain;
+}
+
+.sg-row {
+  display: grid;
+  grid-template-columns: var(--sg-label) repeat(var(--sg-n), minmax(var(--sg-col), 1fr));
+  min-width: min-content;
+}
+
+.sg-head {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--surface);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.sg-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  background: var(--surface-2);
+  box-shadow: 0 -1px 0 var(--line);
+}
+
+.sg-label {
+  position: sticky;
+  left: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  background: var(--surface);
+  box-shadow: 1px 0 0 var(--line);
+}
+
+.sg-head .sg-label,
+.sg-foot .sg-label {
+  background: inherit;
+}
+
+.sg-group {
+  border-top: 1px solid var(--line);
+}
+
+.sg-group .sg-label,
+.sg-group .sg-cell {
+  height: 46px;
+}
+
+.sg-sub .sg-label,
+.sg-sub .sg-cell {
+  height: 32px;
+}
+
+.sg-sub .sg-label {
+  background: var(--surface-2);
+}
+
+.sg-sub {
+  background: var(--surface-2);
+}
+
+.sg-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  user-select: none;
+}
+
+.sg-cell[data-past] {
+  background-image: linear-gradient(rgba(127, 127, 127, 0.06), rgba(127, 127, 127, 0.06));
+}
+
+.sg-cell[data-now],
+.sg-headcell[data-now] {
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--accent) 7%, transparent),
+    color-mix(in srgb, var(--accent) 7%, transparent)
+  );
+}
+
+.sg-cell[data-month-start],
+.sg-headcell[data-month-start] {
+  box-shadow: inset 1px 0 0 var(--line);
+}
+
+.sg-edit {
+  cursor: cell;
+}
+
+.sg-edit:hover {
+  background-color: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+.sg-edit[data-locked] {
+  cursor: default;
+  color: var(--ink-3);
+}
+
+.sg-edit[data-locked]:hover {
+  background-color: transparent;
+}
+
+.sg-edit[data-sel] {
+  background-color: color-mix(in srgb, var(--accent) 13%, transparent);
+  box-shadow:
+    inset 0 2px 0 var(--accent),
+    inset 0 -2px 0 var(--accent);
+}
+
+.sg-edit[data-sel="start"] {
+  box-shadow:
+    inset 0 2px 0 var(--accent),
+    inset 0 -2px 0 var(--accent),
+    inset 2px 0 0 var(--accent);
+}
+
+.sg-edit[data-sel="end"] {
+  box-shadow:
+    inset 0 2px 0 var(--accent),
+    inset 0 -2px 0 var(--accent),
+    inset -2px 0 0 var(--accent);
+}
+
+.sg-edit[data-sel="single"] {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.sg-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: center;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0 0 2px var(--accent);
+  outline: none;
+  z-index: 5;
+}
+
+/* A cell whose logged hours differ from the plan gets a small corner tick. */
+.sg-tick {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 0;
+  height: 0;
+  border-top: 6px solid var(--ink-3);
+  border-left: 6px solid transparent;
+}
+
+.sg-row-action {
+  opacity: 0;
+}
+
+.sg-row:hover .sg-row-action,
+.sg-row-action:focus-visible {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------ misc */
+
+.table-rows > * + * {
+  border-top: 1px solid var(--line);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fade-in 120ms ease-out;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}
+
+/* Keep a keyboard-selected cell clear of the sticky header, footer and label column. */
+.sg-edit {
+  scroll-margin: 52px 8px 48px calc(var(--sg-label) + 8px);
+}
